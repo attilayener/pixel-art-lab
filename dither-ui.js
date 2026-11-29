@@ -15,8 +15,8 @@ function ditherModeUI(active){
  document.body.classList.toggle('dither-mode',active);
  for(const el of [regionPanel,characterPanel,hairPanel])if(active)el.hidden=true;
  for(const id of ['processingMode','generalStyle','generalStrength','cluster','contour','detail'])$(id).disabled=active;
- for(let k=0;k<3;k++){const card=$('canvas'+k).closest('.card');card.querySelector('h3').textContent=active?['減色のみ・ディザなし','規則的ディザ・輪郭保護なし','輪郭・色面を評価したディザ'][k]:stages[k][1];}
- if(!active){regionPanel.hidden=false;generalApplyMode();}
+ for(let k=0;k<3;k++){const card=$('canvas'+k).closest('.card');card.querySelector('h3').textContent=active?(galgameEnabled()?['現在のディザ（従来配色）','肌・髪・瞳へ色数を配分','素材・柔らかい陰・硬い影も整理']:['減色のみ・ディザなし','規則的ディザ・輪郭保護なし','輪郭・色面を評価したディザ'])[k]:stages[k][1];card.querySelector('.badge').textContent=active&&galgameEnabled()?['CURRENT','PALETTE','SHADING'][k]:stages[k][0];}
+ if(!active){regionPanel.hidden=false;generalApplyMode();$('palette').closest('.sep').querySelector('.label').textContent='共通パレット';$('palette').closest('.sep').querySelector('small').textContent='同じパレット・サイズで比較します。';galgameReport(null);}galgameDraw();
 }
 function ditherRun(){
  ditherCancel();const serial=ditherSerial;ditherModeUI(true);generalReference=null;results=[];replayStop();if(replayRecording)replayCancelVideo('条件が変わったため録画を中止しました。');
@@ -26,12 +26,13 @@ function ditherRun(){
  status('高解像度の色とディザを別スレッドで評価しています…');$('ditherReport').textContent='処理中…';for(let i=0;i<5;i++)$('save'+i).disabled=true;
  const url=URL.createObjectURL(new Blob([DITHER_WORKER_SOURCE],{type:'text/javascript'}));ditherWorker=new Worker(url);URL.revokeObjectURL(url);
  ditherWorker.onerror=e=>{if(serial!==ditherSerial)return;status('ディザ処理に失敗しました。条件を変えて試してください。',true);console.error(e);ditherCancel();};
- ditherWorker.onmessage=e=>{if(serial!==ditherSerial)return;const data=e.data;if(data.error){status(data.error,true);ditherCancel();return;}ditherResult=data;base=data.base;palette=data.palette;results=[base,data.ordered,data.adaptive,data.adaptive,data.adaptive];
+ ditherWorker.onmessage=e=>{if(serial!==ditherSerial)return;const data=e.data;if(data.error){status(data.error,true);ditherCancel();return;}ditherResult=data;const gg=data.galgame;base=gg?gg.base:data.base;palette=gg?gg.palette:data.palette;stagePalettes=gg?[data.palette,palette,palette,palette,palette]:null;results=gg?[data.adaptive,gg.base,gg.adaptive,gg.adaptive,gg.adaptive]:[base,data.ordered,data.adaptive,data.adaptive,data.adaptive];galgameReport(gg);
   $('palette').innerHTML=palette.map(p=>`<span class="swatch" title="RGB ${p}" style="background:rgb(${p})"></span>`).join('');
-  for(let i=0;i<5;i++){const changed=results[i].reduce((n,v,j)=>n+(v!==base[j]),0);$('metrics'+i).textContent=`${w}×${h} px / ${palette.length}色以下 / 変更 ${changed.toLocaleString()} px`;$('save'+i).disabled=false;}
+  for(let i=0;i<5;i++){const changed=results[i].reduce((n,v,j)=>n+(stagePalettes?pixelDifferent(i,0,j):v!==base[j]),0);$('metrics'+i).textContent=`${w}×${h} px / ${(stagePalettes?.[i]||palette).length}色以下 / 変更 ${changed.toLocaleString()} px`;$('save'+i).disabled=false;}
   for(let k=3;k<5;k++)$('canvas'+k).closest('.card').hidden=true;$('canvas2').parentElement.appendChild($('overlay'));
-  $('ditherReport').textContent=`16×16領域の比較：採用 ${data.accepted}件 / 戻す ${data.rejected}件。制作映像は ${data.trace.length}領域の判定を抜粋。共通の${palette.length}色、RGB各4bit。`;
-  replaySet(base,palette,w,h,[],currentName,null,DitherCore.replay(data,w,h));render();status(`${w} × ${h} / PC-98風の少色数・ディザ処理が完了（職人の判断を近似する試作）`);ditherWorker.terminate();ditherWorker=null;
+  $('ditherReport').textContent=gg?`左は従来配色、中央・右は部位へ配分した共通${palette.length}色。RGB各4bit。動画は配色後の塗り方の比較です。`:`16×16領域の比較：採用 ${data.accepted}件 / 戻す ${data.rejected}件。制作映像は ${data.trace.length}領域の判定を抜粋。共通の${palette.length}色、RGB各4bit。`;
+  $('palette').closest('.sep').querySelector('.label').textContent=gg?'配色後のパレット（中央・右）':'共通パレット';$('palette').closest('.sep').querySelector('small').textContent=gg?'左の従来配色は別パレットです。':'同じパレット・サイズで比較します。';
+  replaySet(base,palette,w,h,[],currentName,null,DitherCore.replay(data.galgame||data,w,h));render();status(`${w} × ${h} / PC-98風の少色数・ディザ処理が完了（職人の判断を近似する試作）`);ditherWorker.terminate();ditherWorker=null;
  };
- ditherWorker.postMessage({pixels,training,tw:sample.width,th:sample.height,w,h,colors:Math.min(16,+$('colors').value),options:{strength:+$('ditherStrength').value,pattern:$('ditherPattern').value,mask}});
+ ditherWorker.postMessage({pixels,training,tw:sample.width,th:sample.height,w,h,colors:Math.min(16,+$('colors').value),galgame:galgameEnabled()?{...(()=>{const maps=galgameMaps(rect,w,h);return {parts:maps.parts,shades:maps.shades};})(),budgets:[+$('galSkin').value,+$('galHair').value,+$('galEyes').value]}:null,options:{strength:+$('ditherStrength').value,pattern:$('ditherPattern').value,mask}});
 }

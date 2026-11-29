@@ -27,6 +27,11 @@ node build.cjs
 
 ## 主な機能
 
+- 肌・髪・瞳をブラシで指定し、部位ごとの色数を予約するギャルゲーCG比較。
+- 現在のディザ／部位への色数配分／素材・柔らかい陰・硬い影の整理の3段階比較。
+- 部位と陰影を別々に指定し、広い色対・隣接色・単色の実候補を評価。部位別の配色と採用・戻しを動画に反映。
+- 部位指定済みのオリジナル作例。「部位指定済みの作例で試す」で開始できます。
+
 - 640×480／640×400の固定キャンバスと、最大16色・RGB各4bitのPC-98風ディザ。
 - 減色のみ／規則的ディザ／輪郭と色面を評価したディザの3案比較。
 - 網点・斜め線、粒の許容度、保護ブラシ、実候補の採用・戻しを抜粋した制作映像。
@@ -49,6 +54,8 @@ node build.cjs
 | `app.js` | 画像読み込み、縮小、処理の統合、比較表示、PNG保存 |
 | `core.js` | 色差、減色、色の塊、従来の輪郭処理 |
 | `dither-core.js` / `dither-ui.js` | 固定キャンバス、少色数混色、模様・輪郭評価、Worker、候補の再生 |
+| `galgame-core.js` / `galgame-ui.js` | 部位別パレット予約、意味の指定ブラシ、素材・陰影候補の比較 |
+| `galgame-study.js` | 図形と一緒に部位・陰影マスクを描くオリジナル作例 |
 | `general-core.js` / `general-ui.js` | 汎用の参照解析、候補評価、モードと領域指定 |
 | `character-core.js` / `character.js` | 人物の位置指定と目・口の補正 |
 | `feature-relations.js` / `relation-ui.js` | 目・眼鏡・口の関係の補助補正 |
@@ -72,6 +79,7 @@ node hair-check.cjs
 node camera-check.cjs
 node general-check.cjs
 node dither-check.cjs
+node galgame-check.cjs
 ```
 
 色数上限、透明度、保護領域、線や隙間の維持条件、候補の採用・取り消し、履歴の整合、リプレイの最終画像との一致などを確認します。
