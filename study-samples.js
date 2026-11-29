@@ -1,6 +1,12 @@
 'use strict';
 // Procedural study images are original Canvas illustrations, not photos or game assets.
 function studySample(kind){
+ if(kind==='dither'){
+  const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d');let bg=g.createLinearGradient(0,0,640,480);bg.addColorStop(0,'#162e55');bg.addColorStop(.5,'#886787');bg.addColorStop(1,'#ebbf80');g.fillStyle=bg;g.fillRect(0,0,640,480);
+  const fills=[['#361e42','#a76087','#ead2d3'],['#683f32','#efb598','#fff0da'],['#273d50','#d5e5df','#455369']];
+  fills.forEach((colors,k)=>{const x=25+k*210,gr=g.createLinearGradient(x,100,x+170,330);colors.forEach((v,j)=>gr.addColorStop(j/2,v));g.fillStyle=gr;g.beginPath();g.ellipse(x+85,225,80,140,0,0,Math.PI*2);g.fill();g.strokeStyle='#242234';g.lineWidth=2;g.stroke();});
+  for(let k=0;k<3;k++){g.strokeStyle=['#282039','#ead9c4','#4c354c'][k];g.lineWidth=k+1;g.beginPath();g.moveTo(20,410+k*16);g.bezierCurveTo(180,350+k*16,400,475-k*16,620,400+k*16);g.stroke();}return c;
+ }
  const c=document.createElement('canvas');c.width=kind==='line'?480:640;c.height=kind==='objects'?600:420;const g=c.getContext('2d');
  const ellipse=(x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
  const poly=(points,color)=>{g.fillStyle=color;g.beginPath();points.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};

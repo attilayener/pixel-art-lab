@@ -27,6 +27,12 @@ node build.cjs
 
 ## 主な機能
 
+- 640×480／640×400の固定キャンバスと、最大16色・RGB各4bitのPC-98風ディザ。
+- 減色のみ／規則的ディザ／輪郭と色面を評価したディザの3案比較。
+- 網点・斜め線、粒の許容度、保護ブラシ、実候補の採用・戻しを抜粋した制作映像。
+
+固定モードは縦横比を保って透明余白を追加します。既存の形整理や人物補正とは別の処理です。[知識・判断ルール・限界・出典](docs/knowledge/pc98-dithering.md)を記録しています。職人の作画を完全に再現するものではありません。
+
 - 顔の位置指定なしで使える汎用モード。
 - バランス／線・文字／大きな色面／質感を優先する設定。
 - 任意の領域に、保護・特徴優先・色面整理・質感保持を指定。
@@ -42,6 +48,7 @@ node build.cjs
 | `index.template.html` / `replay.css` | 画面の土台とスタイル |
 | `app.js` | 画像読み込み、縮小、処理の統合、比較表示、PNG保存 |
 | `core.js` | 色差、減色、色の塊、従来の輪郭処理 |
+| `dither-core.js` / `dither-ui.js` | 固定キャンバス、少色数混色、模様・輪郭評価、Worker、候補の再生 |
 | `general-core.js` / `general-ui.js` | 汎用の参照解析、候補評価、モードと領域指定 |
 | `character-core.js` / `character.js` | 人物の位置指定と目・口の補正 |
 | `feature-relations.js` / `relation-ui.js` | 目・眼鏡・口の関係の補助補正 |
@@ -64,6 +71,7 @@ node relation-check.cjs
 node hair-check.cjs
 node camera-check.cjs
 node general-check.cjs
+node dither-check.cjs
 ```
 
 色数上限、透明度、保護領域、線や隙間の維持条件、候補の採用・取り消し、履歴の整合、リプレイの最終画像との一致などを確認します。

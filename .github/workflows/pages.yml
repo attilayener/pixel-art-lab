@@ -39,6 +39,7 @@ jobs:
           node hair-check.cjs
           node camera-check.cjs
           node general-check.cjs
+          node dither-check.cjs
 
       - name: Build standalone app
         run: node build.cjs
