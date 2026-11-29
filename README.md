@@ -27,6 +27,12 @@ node build.cjs
 
 ## 主な機能
 
+- 現在の結果／密度・継ぎ目整理／少数ドットの仕上げの3案を、同じパレットで比較。
+- 柔らかい色の境界で共通の4×4順位を使い、周囲も読んで採否を判定。少数ドットは面積比を保つ交換で調整。
+- 遷移帯の幅と交換の操作数上限を設定。各工程の実候補の採用・取り消しを抜粋して動画へ反映。
+
+「現在の結果と配置整理を比較」で開始できます。ギャルゲーCGの配色・陰影処理を併用すると、その仕上がりを左側の比較元にします。[配置整理の仕様と限界](docs/knowledge/dither-placement.txt)を記録しています。
+
 - 肌・髪・瞳をブラシで指定し、部位ごとの色数を予約するギャルゲーCG比較。
 - 現在のディザ／部位への色数配分／素材・柔らかい陰・硬い影の整理の3段階比較。
 - 部位と陰影を別々に指定し、広い色対・隣接色・単色の実候補を評価。部位別の配色と採用・戻しを動画に反映。
@@ -56,6 +62,7 @@ node build.cjs
 | `dither-core.js` / `dither-ui.js` | 固定キャンバス、少色数混色、模様・輪郭評価、Worker、候補の再生 |
 | `galgame-core.js` / `galgame-ui.js` | 部位別パレット予約、意味の指定ブラシ、素材・陰影候補の比較 |
 | `galgame-study.js` | 図形と一緒に部位・陰影マスクを描くオリジナル作例 |
+| `placement-core.js` / `placement-ui.js` | 密度の接続、周辺を含む継ぎ目評価、少数画素の交換、実履歴の抜粋再生 |
 | `general-core.js` / `general-ui.js` | 汎用の参照解析、候補評価、モードと領域指定 |
 | `character-core.js` / `character.js` | 人物の位置指定と目・口の補正 |
 | `feature-relations.js` / `relation-ui.js` | 目・眼鏡・口の関係の補助補正 |
@@ -80,6 +87,7 @@ node camera-check.cjs
 node general-check.cjs
 node dither-check.cjs
 node galgame-check.cjs
+node placement-check.cjs
 ```
 
 色数上限、透明度、保護領域、線や隙間の維持条件、候補の採用・取り消し、履歴の整合、リプレイの最終画像との一致などを確認します。
