@@ -14,3 +14,5 @@
 .legacy-settings{margin-top:20px;font-size:14px;color:var(--muted)}.legacy-settings summary{cursor:pointer}.legacy-settings .field{margin-top:14px}
 
 .dither-mode .legacy-settings,.dither-mode .region-panel,.dither-mode .character-panel,.dither-mode .hair-panel{display:none}.dither-mode .cards .card[hidden]{display:none}.dither-mode .general-controls a{color:var(--mint)}
+
+.genre-mode .retro-panel{display:none}.genre-mode #cards .card[hidden]{display:none}

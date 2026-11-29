@@ -42,6 +42,7 @@ jobs:
           node dither-check.cjs
           node galgame-check.cjs
           node placement-check.cjs
+          node genre-check.cjs
 
       - name: Build standalone app
         run: node build.cjs

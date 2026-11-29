@@ -27,6 +27,12 @@ node build.cjs
 
 ## 主な機能
 
+- AIなしの用途別ルール：小キャラ／大きな人物画／背景／メカ・小物。
+- 現在の汎用整理／重要箇所への画素配分／用途別の形・色面整理を、同じ寸法とパレットで比較。
+- 重要箇所ブラシと画像の細線・角を使い、サンプリング点の配分を検討。採用・取り消しを制作映像へ反映。
+
+上部の「用途別の手続きルール」で用途を選び、「この用途の推奨サイズにする」「この用途の作例を読み込む」で試せます。[用途別処理の仕様と限界](docs/knowledge/genre-procedural.txt)を記録しています。
+
 - 現在の結果／密度・継ぎ目整理／少数ドットの仕上げの3案を、同じパレットで比較。
 - 柔らかい色の境界で共通の4×4順位を使い、周囲も読んで採否を判定。少数ドットは面積比を保つ交換で調整。
 - 遷移帯の幅と交換の操作数上限を設定。各工程の実候補の採用・取り消しを抜粋して動画へ反映。
@@ -63,6 +69,7 @@ node build.cjs
 | `galgame-core.js` / `galgame-ui.js` | 部位別パレット予約、意味の指定ブラシ、素材・陰影候補の比較 |
 | `galgame-study.js` | 図形と一緒に部位・陰影マスクを描くオリジナル作例 |
 | `placement-core.js` / `placement-ui.js` | 密度の接続、周辺を含む継ぎ目評価、少数画素の交換、実履歴の抜粋再生 |
+| `genre-core.js` / `genre-ui.js` | 用途別ルール、重要度付きサンプリング配分、復元誤差・線・色面の候補評価 |
 | `general-core.js` / `general-ui.js` | 汎用の参照解析、候補評価、モードと領域指定 |
 | `character-core.js` / `character.js` | 人物の位置指定と目・口の補正 |
 | `feature-relations.js` / `relation-ui.js` | 目・眼鏡・口の関係の補助補正 |
@@ -88,6 +95,7 @@ node general-check.cjs
 node dither-check.cjs
 node galgame-check.cjs
 node placement-check.cjs
+node genre-check.cjs
 ```
 
 色数上限、透明度、保護領域、線や隙間の維持条件、候補の採用・取り消し、履歴の整合、リプレイの最終画像との一致などを確認します。
