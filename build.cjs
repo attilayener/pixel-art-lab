@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),root=__dirname;
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const files=['dither-core.js','galgame-core.js','placement-core.js','genre-core.js','general-core.js','study-samples.js','general-ui.js','character-core.js','feature-relations.js','hair-core.js','part-planner.js','character.js','relation-ui.js','hair-ui.js','recording-formats.js','camera-director.js','replay-scene.js','replay.js','dither-ui.js','galgame-study.js','galgame-ui.js','placement-ui.js','genre-ui.js','app.js'];
+const files=['dither-core.js','galgame-core.js','placement-core.js','genre-core.js','general-core.js','study-samples.js','general-ui.js','character-core.js','feature-relations.js','hair-core.js','part-planner.js','character.js','relation-ui.js','hair-ui.js','recording-formats.js','camera-director.js','replay-scene.js','replay.js','dither-ui.js','galgame-study.js','galgame-ui.js','placement-ui.js','genre-ui.js','tv-filter.js','app.js'];
 const worker=[read('core.js'),read('dither-core.js'),read('galgame-core.js'),read('placement-core.js'),`onmessage=e=>{try{
  const d=e.data,q=PixelCore.quantize(d.training,d.tw,d.th,d.colors),original=DitherCore.convert(d.pixels,d.w,d.h,q.palette,d.options);
  if(d.galgame){

@@ -16,3 +16,5 @@
 .dither-mode .legacy-settings,.dither-mode .region-panel,.dither-mode .character-panel,.dither-mode .hair-panel{display:none}.dither-mode .cards .card[hidden]{display:none}.dither-mode .general-controls a{color:var(--mint)}
 
 .genre-mode .retro-panel{display:none}.genre-mode #cards .card[hidden]{display:none}
+
+.tv-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px}.tv-controls .check{margin:0}.tv-controls>label{font-size:14px}.tv-controls input[type=range]{width:120px}.tv-controls small{flex-basis:100%;margin:0}.tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,rgba(0,0,0,var(--tv-opacity,.25)) 2px,rgba(0,0,0,var(--tv-opacity,.25)) 3px,transparent 3px,transparent 4px)}
