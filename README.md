@@ -4,6 +4,15 @@
 
 画像処理はブラウザー内で完結します。外部AI APIや学習モデルによる推論は使っていません。候補を生成し、色差・境界・接続・保護条件などのルールで評価する方式です。
 
+## ブラウザーで試す
+
+[公開アプリを開く](https://ishiki-emo.github.io/pixel-art-lab/)
+
+インストールやログインなしで利用できます。読み込んだ画像はブラウザー内で処理します。
+
+`main` へのpush時に、GitHub Actionsが検証・ビルドを実行し、`dist/` をGitHub Pagesへ公開します。
+手動で再公開する場合は、Actionsの「Publish GitHub Pages」から「Run workflow」を実行してください。
+
 ## 起動
 
 Node.jsでHTMLをビルドします（Node.js 22で動作確認）。追加のnpmパッケージは不要です。
