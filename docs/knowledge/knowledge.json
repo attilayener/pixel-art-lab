@@ -1,0 +1,1289 @@
+{
+  "schema_version": "1.0",
+  "researched_on": "2026-11-29",
+  "language": "ja",
+  "scope": "日本のレトロゲームを中心に、後年の開発者回顧と2D表現の継承例を含む。",
+  "status": "research_and_proposed_rules_only",
+  "app_modified": false,
+  "model_trained": false,
+  "thesis": {
+    "text": "限られた画素と色の中で、見る人に伝わる特徴・動作・世界を設計する。",
+    "type": "our_synthesis_not_a_quote"
+  },
+  "boundaries": [
+    "出典は判断のヒント。ルールの有効性を実証した資料ではない。",
+    "機種の仕様値は本資料では厳密な仕様として確定しない。",
+    "ゲーム画像の収集・再配布や学習用コーパス化はしていない。",
+    "制作過程の動画と完成キャラの動作アニメーションを区別する。"
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "社長が訊く New スーパーマリオブラザーズ Wii：オーバーオールを着ている理由",
+      "url": "https://www.nintendo.co.jp/wii/interview/smnj/vol1/index2.html",
+      "people": [
+        "宮本茂",
+        "岩田聡"
+      ],
+      "publication_date": null,
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "初期マリオのデザインを後年に回顧",
+      "topics": [
+        "顔の記号化",
+        "動作の可読性",
+        "機能と形"
+      ],
+      "caveat": "初代マリオについての説明を、シリーズ全作品の寸法や配色と混同しない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S02",
+      "title": "渋谷員子インタビュー／僕らがFFのドット絵に心を動かされる理由",
+      "url": "https://yourclip.life/post/20200722interview/",
+      "people": [
+        "渋谷員子"
+      ],
+      "publication_date": "2020-07-22",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "キャラクターの取捨選択と指導",
+      "topics": [
+        "デフォルメ",
+        "立体理解",
+        "個性の保存"
+      ],
+      "caveat": "2017年7月24日のZing記事を再掲載。定型化の難しさを本人が指摘している。",
+      "additional_pages": []
+    },
+    {
+      "id": "S03",
+      "title": "渋谷員子氏インタビュー 第4ページ：FINAL FANTASY TRIBUTEほか",
+      "url": "https://www.4gamer.net/games/064/G006480/20130227073/index_4.html",
+      "people": [
+        "渋谷員子"
+      ],
+      "publication_date": "2013-03-16",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "後年のジャケット用ドット絵と制作観",
+      "topics": [
+        "特徴の優先",
+        "参照の理解",
+        "画素の配分",
+        "シリーズの整合"
+      ],
+      "caveat": "ジャケット新作の仕様・衣装の判断を、原作ゲームの仕様と取り違えない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S04",
+      "title": "渋谷員子×Muscat ドット絵対談 Part4",
+      "url": "https://thepixel-mag.jp/articles/shibuya-muscat-4/",
+      "people": [
+        "渋谷員子",
+        "Muscat"
+      ],
+      "publication_date": "2024-06-07",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "初期FFの環境と現在の制作工程",
+      "topics": [
+        "表示を見ながら修正",
+        "透明部分と輪郭",
+        "影と材質"
+      ],
+      "caveat": "対談は2022年9月。初期FFの背景依存の方法をすべてのゲームへ一般化しない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S05",
+      "title": "メタルスラッグ30周年記念プロジェクト インタビュー",
+      "url": "https://www.4gamer.net/games/811/G081100/20260527033/",
+      "people": [
+        "安部直人",
+        "小野邦宏",
+        "宋昇柱"
+      ],
+      "publication_date": "2026-05-29",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "SNK側の目撃者・後年の素材管理側などによる回顧",
+      "topics": [
+        "中間色",
+        "質感",
+        "芝居",
+        "情景"
+      ],
+      "caveat": "初代制作担当者への直接取材ではない。8色の話は特定の背景のみ。",
+      "additional_pages": []
+    },
+    {
+      "id": "S06",
+      "title": "桜井政博氏が語る、初代 星のカービィ 開発秘話",
+      "url": "https://www.famitsu.com/news/201705/17132636.html",
+      "people": [
+        "桜井政博"
+      ],
+      "publication_date": "2017-05-17",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "本人のコラムを基にした開発解説",
+      "topics": [
+        "部品共有",
+        "反転",
+        "表示と動き",
+        "開発ツール"
+      ],
+      "caveat": "特定作品の設計。反転や容量節約を品質の唯一の尺度にしない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S07",
+      "title": "社長が訊く DSi：小田部羊一さんと うごくメモ帳／初仕事はじゅうたんの絵",
+      "url": "https://www.nintendo.co.jp/ds/interview/dsi/vol8/index4.html",
+      "people": [
+        "小田部羊一",
+        "宮本茂",
+        "岩田聡"
+      ],
+      "publication_date": null,
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "夢工場ドキドキパニックなどの回顧",
+      "topics": [
+        "パターンの再構成",
+        "少ない絵での動き"
+      ],
+      "caveat": "表示時間の最適値を示す資料ではない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S08",
+      "title": "ソニックスーパースターズ インタビュー：ソニック誕生の逸話",
+      "url": "https://news.denfaminicogamer.jp/interview/230924b",
+      "people": [
+        "大島直人",
+        "飯塚隆"
+      ],
+      "publication_date": "2023-09-24",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "初期デザインと遊びの関係の回顧",
+      "topics": [
+        "動作と形",
+        "キャラクターの意図"
+      ],
+      "caveat": "ピクセル配置の手順書ではない。青の理由を背景とのコントラストだけで説明しない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S09",
+      "title": "社長が訊く ポケットモンスターブラック・ホワイト 第2章",
+      "url": "https://www.nintendo.co.jp/ds/interview/irbj/vol1/index2.html",
+      "people": [
+        "杉森建",
+        "増田順一",
+        "岩田聡"
+      ],
+      "publication_date": null,
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "DS期の設計・監修工程",
+      "topics": [
+        "観察",
+        "三面図",
+        "絵柄の統一",
+        "並べたときの配色"
+      ],
+      "caveat": "初代GB作品の具体的なドット打ち手順を直接説明した資料ではない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S10",
+      "title": "KOF XIII開発者インタビュー 第2ページ",
+      "url": "https://www.4gamer.net/games/111/G011100/20100820077/index_2.html",
+      "people": [
+        "久木野雅昭ほか"
+      ],
+      "publication_date": "2010-08-25",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "2010年のハイデフ2D制作と3D下地の関係",
+      "topics": [
+        "完成画を優先する変形",
+        "手作業の陰影"
+      ],
+      "caveat": "取材記者の技法解説と開発者の発言を区別。1990年代全般の制作法として扱わない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S11",
+      "title": "メトロイドヴァニア座談会：ディードリット開発陣と五十嵐孝司氏・飯田周太郎氏",
+      "url": "https://www.famitsu.com/news/202111/24238037.html",
+      "people": [
+        "五十嵐孝司",
+        "飯田周太郎",
+        "Team Ladybug"
+      ],
+      "publication_date": "2021-11-24",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "月下の夜想曲の制作回顧と後続開発者の評価",
+      "topics": [
+        "性格を伝える芝居",
+        "世界と背景"
+      ],
+      "caveat": "後続開発者の解釈と当時の開発者の応答を区別。解像度・色数の回想値はハードの仕様値として採用しない。",
+      "additional_pages": []
+    },
+    {
+      "id": "S12",
+      "title": "現役ドッターたちが語るドット絵の過去と現在 第2・3ページ",
+      "url": "https://news.denfaminicogamer.jp/kikakuthetower/dotter-taidan/2",
+      "people": [
+        "池田真一",
+        "小林光"
+      ],
+      "publication_date": "2016-09-01",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "本人の制作経験と他社作品の技法評価",
+      "topics": [
+        "表示条件",
+        "表現の違い",
+        "画面サイズ",
+        "統一感"
+      ],
+      "caveat": "KOFなど他社作品の評は、該当作品の担当者の証言ではない。記事の一般的な仕様注釈は本資料の技術根拠にしない。",
+      "additional_pages": [
+        "https://news.denfaminicogamer.jp/kikakuthetower/dotter-taidan/3"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "亀岡慎一氏本人に聞く 亀岡作品ヒストリー",
+      "url": "https://game.watch.impress.co.jp/docs/interview/1050749.html",
+      "people": [
+        "亀岡慎一",
+        "津田幸治"
+      ],
+      "publication_date": "2017-04-11",
+      "evidence_type": "original_interview_or_author_account",
+      "verification": "relevant_passages_read",
+      "scope": "聖剣伝説などの制作関係の回顧",
+      "topics": [
+        "デザインとドット絵",
+        "ラフと仕上げイラスト"
+      ],
+      "caveat": "主要人物のラフ・ドット制作の話を、作品の全画像を一人で描いたという意味に広げない。",
+      "additional_pages": []
+    }
+  ],
+  "pending_sources": [
+    {
+      "title": "カプコン公式 ファイナルファイト開発者インタビュー",
+      "url": "https://game.capcom.com/cfn/sfv/column/132589",
+      "status": "search_index_only_full_page_403",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "カプコン公式 ストリートファイターII開発者インタビュー",
+      "url": "https://game.capcom.com/cfn/sfv/column/132581",
+      "status": "search_index_only_full_page_403",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "桜井政博のゲーム作るには：ドット絵の初歩的な話",
+      "url": "https://www.youtube.com/watch?v=-t2Y09ns0IY",
+      "status": "official_video_identified_not_watched_or_transcript_verified",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "スクエニの創りかた：アートディレクター渋谷員子",
+      "url": "https://www.youtube.com/watch?v=PnIeOkd1DaA",
+      "status": "official_video_metadata_only_not_watched_or_transcript_verified",
+      "used_as_rule_evidence": false
+    }
+  ],
+  "rule_count": 32,
+  "rules": [
+    {
+      "id": "R01",
+      "title": "最終表示条件を先に固定する",
+      "priority": "P0",
+      "source_ids": [
+        "S04",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "出力寸法",
+        "表示倍率",
+        "背景",
+        "用途"
+      ],
+      "applies_when": "候補を比較する前",
+      "candidate_operations": [
+        "条件セットを保存",
+        "実寸の比較表示"
+      ],
+      "evaluation": [
+        "同一条件で比較されているか"
+      ],
+      "exceptions": "用途が複数なら条件ごとに評価する。",
+      "counterexample": "拡大画像ではよいがゲーム画面では目が読めない。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R02",
+      "title": "守る特徴の順位を利用者が確認する",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "特徴候補",
+        "利用者の確認"
+      ],
+      "applies_when": "キャラクターを変換するとき",
+      "candidate_operations": [
+        "特徴カードの作成",
+        "優先順位の指定"
+      ],
+      "evaluation": [
+        "重要な特徴が残るか"
+      ],
+      "exceptions": "全特徴の同じ強さでの保護は要求しない。",
+      "counterexample": "鍵の模様は残ったが眼鏡が消える。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R03",
+      "title": "大きな外形を先に比較する",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "被写体マスク",
+        "外形の重要箇所"
+      ],
+      "applies_when": "細部を加える前",
+      "candidate_operations": [
+        "外形の候補化",
+        "頭・手の配分を比較"
+      ],
+      "evaluation": [
+        "実寸で形や姿勢が読めるか"
+      ],
+      "exceptions": "外形が同じでも顔の識別は別に評価する。",
+      "counterexample": "輪郭一致率は高いが人物が見分けられない。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R04",
+      "title": "色面のまとまりを先に作る",
+      "priority": "P1",
+      "source_ids": [
+        "S04"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "部位の確認",
+        "主要色"
+      ],
+      "applies_when": "陰影整理の前",
+      "candidate_operations": [
+        "ベタ色の面を作る",
+        "不要な微小濃淡の統合案"
+      ],
+      "evaluation": [
+        "部位が分かれるか",
+        "大きな立体が読めるか"
+      ],
+      "exceptions": "柄そのものが特徴なら柄を残す。",
+      "counterexample": "特徴的な模様をノイズとして一掃する。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R05",
+      "title": "意味のある隙間を保護する",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "部位マスク",
+        "利用者が指定した隙間"
+      ],
+      "applies_when": "異なる部位が接する場所",
+      "candidate_operations": [
+        "隙間の回復",
+        "境界の局所移動"
+      ],
+      "evaluation": [
+        "指定関係の接続・分離が保たれるか"
+      ],
+      "exceptions": "閉じた目など、接続が表現意図なら許す。",
+      "counterexample": "眼鏡と瞳がつながって眼窩のようになる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R06",
+      "title": "特徴同士の位置関係を保持する",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "確認済みランドマーク",
+        "動かしてよい範囲"
+      ],
+      "applies_when": "顔・装飾を修正するとき",
+      "candidate_operations": [
+        "複数点の同時移動",
+        "相対配置の候補"
+      ],
+      "evaluation": [
+        "視線",
+        "口と目の関係",
+        "前髪のかかり方"
+      ],
+      "exceptions": "ポーズに由来する非対称を一律に直さない。",
+      "counterexample": "両目をそろえて斜め顔を壊す。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R07",
+      "title": "元絵から離れる変形案も比較対象にする",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S10"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "保護特徴",
+        "変形許容範囲"
+      ],
+      "applies_when": "単純縮小では特徴が潰れる場合",
+      "candidate_operations": [
+        "頭部の限定拡大",
+        "手や装飾の位置調整"
+      ],
+      "evaluation": [
+        "実寸の識別性",
+        "特徴の消失がないか"
+      ],
+      "exceptions": "変形禁止の用途では提案のみとする。",
+      "counterexample": "顔を大きくしすぎて別の頭身になる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R08",
+      "title": "意味のある孤立点を残す",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "アクセント指定",
+        "部位",
+        "局所色差"
+      ],
+      "applies_when": "小さな塊を消す前",
+      "candidate_operations": [
+        "残す案と統合案を生成"
+      ],
+      "evaluation": [
+        "瞳・装飾としての機能",
+        "不要なざらつき"
+      ],
+      "exceptions": "高コントラストな点が常に重要とは限らない。",
+      "counterexample": "反射点の保存を優先して髪全体が砂状になる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R09",
+      "title": "塊の形まで含めて修正する",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S10"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "塊の領域",
+        "境界の保護箇所"
+      ],
+      "applies_when": "点の色変更だけでは改善しない場合",
+      "candidate_operations": [
+        "塊を1画素移動",
+        "結合",
+        "分割"
+      ],
+      "evaluation": [
+        "隣接関係",
+        "輪郭",
+        "材質の読み"
+      ],
+      "exceptions": "4近傍と8近傍で接続の意味が違うため明示する。",
+      "counterexample": "斜めにつながる房を誤って分断する。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R10",
+      "title": "輪郭の節目を機械的に均さない",
+      "priority": "P1",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "輪郭",
+        "形が変わる重要箇所"
+      ],
+      "applies_when": "輪郭整理時",
+      "candidate_operations": [
+        "段差の局所候補",
+        "重要箇所の固定"
+      ],
+      "evaluation": [
+        "頬や毛先の特徴",
+        "不要な凹凸"
+      ],
+      "exceptions": "一定の階段列は美しさの唯一の尺度ではない。",
+      "counterexample": "均等な階段にして鼻の突出を消す。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R11",
+      "title": "同じ顔の型へ寄せない",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "人物ごとの特徴",
+        "意図した表情"
+      ],
+      "applies_when": "目や口の描き直し時",
+      "candidate_operations": [
+        "複数の局所形状案",
+        "変更しない案"
+      ],
+      "evaluation": [
+        "人物の識別",
+        "表情の維持"
+      ],
+      "exceptions": "既存の画素テンプレートは候補に限定する。",
+      "counterexample": "全人物が同じ大きな瞳と笑顔になる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R12",
+      "title": "少面積の重要色にも枠を確保する",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "色の役割",
+        "優先特徴",
+        "色数上限"
+      ],
+      "applies_when": "パレット生成時",
+      "candidate_operations": [
+        "役割別の種色",
+        "面積だけに依存しない候補"
+      ],
+      "evaluation": [
+        "瞳や装飾が区別できるか"
+      ],
+      "exceptions": "役割ごとに常に別色を追加しない。",
+      "counterexample": "背景が広いため瞳の紫が消える。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R13",
+      "title": "部位をまたぐ共有色を比較する",
+      "priority": "P1",
+      "source_ids": [
+        "S05"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "部位と材質",
+        "周辺色",
+        "候補パレット"
+      ],
+      "applies_when": "色を統合するとき",
+      "candidate_operations": [
+        "複数部位への影響をまとめて評価"
+      ],
+      "evaluation": [
+        "全体の調和",
+        "材質の区別"
+      ],
+      "exceptions": "色距離が近くても意味が潰れるなら共有しない。",
+      "counterexample": "金属が肌と同じ質感に見える。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R14",
+      "title": "階調を使う場所を選ぶ",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S05"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "材質",
+        "光源または明暗の方針"
+      ],
+      "applies_when": "陰影を再配分するとき",
+      "candidate_operations": [
+        "局所階調の追加",
+        "余分な階調の統合"
+      ],
+      "evaluation": [
+        "面の奥行き",
+        "重要部位への視線"
+      ],
+      "exceptions": "滑らかな階調が必要な絵まで少色化を強制しない。",
+      "counterexample": "色数を減らしすぎて丸い頬が硬くなる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R15",
+      "title": "材質ごとに影の形を変える",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S10"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "利用者が確認した材質",
+        "光の方針"
+      ],
+      "applies_when": "材質が確認済みの場合",
+      "candidate_operations": [
+        "髪の房をまとめる",
+        "布の面を広げる",
+        "反射の形を比較"
+      ],
+      "evaluation": [
+        "材質の区別",
+        "光の整合"
+      ],
+      "exceptions": "不明な材質をRGBだけで確定しない。",
+      "counterexample": "紫の服を光沢金属のように仕上げる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R16",
+      "title": "輪郭方式を用途に合わせる",
+      "priority": "P1",
+      "source_ids": [
+        "S04"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "背景の可変性",
+        "外形マスク"
+      ],
+      "applies_when": "外周の描き直し時",
+      "candidate_operations": [
+        "線で分離",
+        "色面で分離",
+        "背景専用の抜き"
+      ],
+      "evaluation": [
+        "各背景で外形を読めるか"
+      ],
+      "exceptions": "背景依存の案を汎用透明素材として扱わない。",
+      "counterexample": "黒背景でだけ成立する縁を白背景に移す。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R17",
+      "title": "外周の中間色を合成で確認する",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "合成背景",
+        "透明度"
+      ],
+      "applies_when": "アンチエイリアス候補を加えるとき",
+      "candidate_operations": [
+        "中間色あり・なしを比較"
+      ],
+      "evaluation": [
+        "縁の読め方",
+        "ハローの有無"
+      ],
+      "exceptions": "固定背景用の最適解を全背景用と混同しない。",
+      "counterexample": "白い縁が暗い背景に浮く。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R18",
+      "title": "ディザを質感として条件付きで使う",
+      "priority": "P2",
+      "source_ids": [
+        "S05",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "表示条件",
+        "材質",
+        "静止画か動作か"
+      ],
+      "applies_when": "階調や質感の候補が必要なとき",
+      "candidate_operations": [
+        "限定領域に模様を置く",
+        "無ディザ案を保持"
+      ],
+      "evaluation": [
+        "実寸の質感",
+        "動作時のちらつき"
+      ],
+      "exceptions": "ディザの細かな配置法は本資料で歴史的に実証していない。",
+      "counterexample": "瞳の中にディザを入れて表情が曖昧になる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R19",
+      "title": "背景との関係で主役を評価する",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S04",
+        "S11"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "背景",
+        "主役領域"
+      ],
+      "applies_when": "全体確認時",
+      "candidate_operations": [
+        "背景合成",
+        "明暗や縁の候補比較"
+      ],
+      "evaluation": [
+        "主役と動作が探せるか"
+      ],
+      "exceptions": "明暗差を最大化すると元の雰囲気を壊すことがある。",
+      "counterexample": "全輪郭を白くして夜の場面を壊す。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R20",
+      "title": "シリーズ内の整合を別に確認する",
+      "priority": "P1",
+      "source_ids": [
+        "S03",
+        "S09",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "複数人物",
+        "共通の表示条件"
+      ],
+      "applies_when": "複数の素材を並べる用途",
+      "candidate_operations": [
+        "一覧で比べる",
+        "頭身や陰影密度を比較"
+      ],
+      "evaluation": [
+        "並べたときの違和感",
+        "人物間の差"
+      ],
+      "exceptions": "同じ身長や完全同一の色数を強制しない。",
+      "counterexample": "背の高い人物まで同じ高さにする。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R21",
+      "title": "解像度ごとに特徴の配分を決める",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "複数の出力寸法",
+        "優先特徴"
+      ],
+      "applies_when": "複数サイズを出力するとき",
+      "candidate_operations": [
+        "各サイズで再設計",
+        "縮小だけの案を比較"
+      ],
+      "evaluation": [
+        "サイズごとの識別性"
+      ],
+      "exceptions": "大きい案を縮めた画像を唯一の正解にしない。",
+      "counterexample": "128用の鍵を32で再現しようとして顔が潰れる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R22",
+      "title": "形と時間を分けて動きを検証する",
+      "priority": "P2",
+      "source_ids": [
+        "S06",
+        "S07",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "主要ポーズ",
+        "表示時間",
+        "動作意図"
+      ],
+      "applies_when": "完成キャラの動作アニメーションを作る場合",
+      "candidate_operations": [
+        "ポーズ固定で時間変更",
+        "時間固定でポーズ変更"
+      ],
+      "evaluation": [
+        "動作が分かるか",
+        "意図した速さや重さ"
+      ],
+      "exceptions": "制作過程動画のカメラ移動とは別の機能。",
+      "counterexample": "中割り追加で衝撃の強いポーズが埋もれる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R23",
+      "title": "反転や部品共有を意味の範囲で使う",
+      "priority": "P2",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "非対称要素",
+        "光源",
+        "共有部品"
+      ],
+      "applies_when": "動作や複数キャラの素材制作時",
+      "candidate_operations": [
+        "反転",
+        "部品共有",
+        "差分追加"
+      ],
+      "evaluation": [
+        "非対称な特徴の維持",
+        "つなぎ目"
+      ],
+      "exceptions": "文字や装飾まで無条件に左右反転しない。",
+      "counterexample": "片側だけのハート飾りが逆になる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R24",
+      "title": "仕草にキャラクターの意図を持たせる",
+      "priority": "P2",
+      "source_ids": [
+        "S05",
+        "S08",
+        "S11"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "確認済みの性格や行動意図"
+      ],
+      "applies_when": "動作案を作るとき",
+      "candidate_operations": [
+        "姿勢の差",
+        "止めや予備動作の差"
+      ],
+      "evaluation": [
+        "行動と性格の整合"
+      ],
+      "exceptions": "元絵だけから性格を断定しない。",
+      "counterexample": "穏やかな人物に無関係な挑発ポーズを付ける。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R25",
+      "title": "表現の方針を明示する",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S05",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "優先する表現",
+        "表示条件"
+      ],
+      "applies_when": "処理を始める前",
+      "candidate_operations": [
+        "記号性・質感・動作などの重みを記録"
+      ],
+      "evaluation": [
+        "方針と出力の整合"
+      ],
+      "exceptions": "特定ゲームの完全再現を設定名だけで約束しない。",
+      "counterexample": "高密度背景を一律にノイズとして消す。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R26",
+      "title": "部位間の依存に沿って描き戻る",
+      "priority": "P1",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "部位の関係",
+        "候補履歴"
+      ],
+      "applies_when": "制作過程を構成するとき",
+      "candidate_operations": [
+        "大きな面から細部へ",
+        "依存先の再確認"
+      ],
+      "evaluation": [
+        "変更で影響した部位を見直したか"
+      ],
+      "exceptions": "史実の標準制作順を再現したと主張しない。",
+      "counterexample": "前髪を変更したのに瞳の見え方を再確認しない。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R27",
+      "title": "全体に引くタイミングを変更に結びつける",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "変更領域",
+        "全体確認結果"
+      ],
+      "applies_when": "制作過程の拡大表示時",
+      "candidate_operations": [
+        "部位の変更後に実寸確認",
+        "判断保留なら候補を併記"
+      ],
+      "evaluation": [
+        "局所改善が全体を壊していないか"
+      ],
+      "exceptions": "定期的なズームだけでは品質の検証にならない。",
+      "counterexample": "毎秒引くだけで比較も再評価もしない。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R28",
+      "title": "実際の比較理由を履歴に残す",
+      "priority": "P0",
+      "source_ids": [],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "実際の候補",
+        "評価値",
+        "人の選択"
+      ],
+      "applies_when": "すべての自動修正",
+      "candidate_operations": [
+        "採用・棄却・保留を記録",
+        "操作の取消"
+      ],
+      "evaluation": [
+        "記録と実際の処理が一致するか"
+      ],
+      "exceptions": "本ルールは制作動画の誠実さのための独自設計。",
+      "counterexample": "試していない変更を失敗した演技として挿入する。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R29",
+      "title": "重み付き合計だけで特徴破壊を許さない",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "必須条件",
+        "比較項目"
+      ],
+      "applies_when": "候補を選ぶ前",
+      "candidate_operations": [
+        "必須条件違反を除外",
+        "残りを項目別に比較"
+      ],
+      "evaluation": [
+        "重大な特徴が消えていないか"
+      ],
+      "exceptions": "単一の万能な美的スコアは未確立。",
+      "counterexample": "背景の誤差改善で眼鏡の消失が相殺される。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R30",
+      "title": "変更しない候補を必ず保持する",
+      "priority": "P0",
+      "source_ids": [],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "基準画像",
+        "変更前状態"
+      ],
+      "applies_when": "候補生成時",
+      "candidate_operations": [
+        "恒等操作を追加",
+        "差が小さければ保留"
+      ],
+      "evaluation": [
+        "不要な描き直しが減るか"
+      ],
+      "exceptions": "資料からの史実ではなく比較実験上の設計。",
+      "counterexample": "改善の根拠がないのに必ず何かを書き換える。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R31",
+      "title": "未確認の意味や領域は断定しない",
+      "priority": "P0",
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "検出の信頼度",
+        "利用者の確認"
+      ],
+      "applies_when": "顔・材質・性格を推測するとき",
+      "candidate_operations": [
+        "未確認状態",
+        "確認依頼可能な特徴カード",
+        "一般的整理へ戻す"
+      ],
+      "evaluation": [
+        "推測と確認済み情報が区別されるか"
+      ],
+      "exceptions": "利用者の確定指定は優先する。",
+      "counterexample": "眼帯を目と判断して勝手に瞳を描く。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R32",
+      "title": "実寸の人による比較で改善を確かめる",
+      "priority": "P0",
+      "source_ids": [],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "A/B/Cの候補",
+        "表示条件",
+        "比較者の回答"
+      ],
+      "applies_when": "新しい判断を導入した後",
+      "candidate_operations": [
+        "名前を隠して比較",
+        "項目別に記録",
+        "失敗例を保存"
+      ],
+      "evaluation": [
+        "識別性",
+        "表情",
+        "姿勢",
+        "重大な破壊",
+        "好みの分かれ"
+      ],
+      "exceptions": "試験群の少なさや偏りを記録し、一般化を断定しない。",
+      "counterexample": "自動スコアだけ改善したので成功と発表する。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    }
+  ],
+  "local_code_review": {
+    "files": [
+      "work/pixel-lab/character-core.js",
+      "work/pixel-lab/core.js"
+    ],
+    "observed": [
+      "顔領域のコントラスト・分布・重心・色の誤差を評価する。",
+      "主に単一画素の再着色候補を探索する。",
+      "小さな特徴や細い部分を残す既存のガードがある。"
+    ],
+    "limitations": [
+      "眼鏡と瞳の意味関係を直接評価していない。",
+      "表情・材質・人格を理解するモデルではない。",
+      "カメラ演出の自然さと完成画の良さは別の評価。"
+    ]
+  },
+  "example_character": {
+    "status": "proposal_not_rendered_or_tested",
+    "identity_candidates": [
+      "茶色のボブ",
+      "大きな眼鏡",
+      "紫系の瞳",
+      "紫のスーツ",
+      "金色のハートと鍵"
+    ],
+    "first_comparison": "眼鏡の縁・瞳・白目の関係を保つ候補と現行結果を実寸で比較する。",
+    "dependency_examples": [
+      [
+        "前髪",
+        "眼鏡",
+        "瞳"
+      ],
+      [
+        "口角",
+        "口の線",
+        "全体の表情"
+      ],
+      [
+        "襟",
+        "胸元の明るい面",
+        "鍵の見え方"
+      ]
+    ]
+  },
+  "proposed_pipeline": [
+    "用途・特徴の確認",
+    "縮小減色の基準を保存",
+    "部位と重要関係の指定",
+    "複数の形状・配色候補を生成",
+    "必須条件違反の除外",
+    "実寸・背景・拡大を比較",
+    "採用・棄却・保留を履歴化",
+    "全体への影響を再確認",
+    "実際の履歴から制作動画を構成"
+  ],
+  "evaluation_plan": {
+    "status": "not_executed",
+    "arms": [
+      "A: 縮小・減色のみ",
+      "B: 現行の整理",
+      "C: 新ルールの候補"
+    ],
+    "controls": [
+      "同一表示サイズ",
+      "同一背景",
+      "解像度と色数の変更を分離",
+      "候補名を隠す",
+      "表示順の偏りを避ける"
+    ],
+    "human_dimensions": [
+      "人物の識別",
+      "表情の維持",
+      "ポーズの読み",
+      "視線誘導",
+      "背景上の可読性"
+    ],
+    "diagnostics": [
+      "重要な隙間の消失",
+      "パレット変更の他部位への影響",
+      "不要な変更",
+      "処理時間"
+    ],
+    "cases": [
+      "眼鏡",
+      "眼帯",
+      "横顔",
+      "非対称な表情",
+      "低コントラスト",
+      "白黒",
+      "細い装飾",
+      "顔の小さい全身像",
+      "複雑な背景"
+    ],
+    "caveat": "小規模の比較は失敗発見に用いる。一般的な品質向上の証明には追加検証が必要。"
+  },
+  "journal_example": {
+    "status": "illustrative_schema_not_actual_execution",
+    "candidate_id": "example-eye-gap-02",
+    "rule_ids": [
+      "R05",
+      "R06"
+    ],
+    "operation": "眼鏡の境界を1画素移動する候補",
+    "measured_evidence": {
+      "required_gap_open": true
+    },
+    "human_evidence": null,
+    "decision": "pending_human_comparison",
+    "rejected_alternative": null,
+    "reason": "隙間の回復は確認できても、人物らしさや表情の改善は未確認。"
+  },
+  "extension_policy": [
+    "公開日と回顧対象の年代を分ける。",
+    "発言者の担当範囲と他者作品の評を区別する。",
+    "事実・解釈・提案・検証済み結果を区別する。",
+    "用途と例外と反例がないルールを万能化しない。",
+    "出典を増やすだけでなく実際の候補比較の失敗例を残す。"
+  ]
+}

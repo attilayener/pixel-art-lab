@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),H=require('./hair-core'),R=require('./part-planner'),C=require('./camera-director');
+const w=48,h=48,palette=[[90,50,30],[98,57,37],[40,20,15],[240,210,180]],base=new Int16Array(w*h).fill(-1),selection=new Uint8Array(w*h),raw=new Uint8ClampedArray(w*h*4),locked=new Uint8Array(w*h);
+for(let y=8;y<30;y++)for(let x=10;x<36;x++){let i=y*w+x;base[i]=0;selection[i]=1;}
+base[8*w+18]=-1;selection[8*w+18]=0;base[15*w+17]=1;base[18*w+24]=1;locked[18*w+24]=1;
+for(let i=0;i<base.length;i++)if(base[i]>=0)raw.set([...palette[base[i]],255],i*4);
+const m=H.model(base,palette,w,h,selection,raw,locked,[{x:12/w,y:12/h}]),journal=[],result=H.refine(base,palette,w,h,m,2,journal);
+assert(result.report.outlineAccepted>0,'must make a real contour edit');assert(result.report.clusterAccepted>0,'must merge a real colour island');assert(journal.some(d=>!d.accepted));
+assert.deepEqual(H.topology(result.labels,w,h),H.topology(base,w,h));for(let i=0;i<base.length;i++){if(!m.allowed[i]||m.immutable[i])assert.equal(result.labels[i],base[i]);assert(result.labels[i]>=-1&&result.labels[i]<palette.length);}
+let state=base.slice();for(const d of journal){assert.deepEqual(d.before,d.indices.map(i=>state[i]));if(d.accepted){d.indices.forEach((i,j)=>state[i]=d.to[j]);assert.equal(H.topology(state,w,h).holes,m.topology.holes);assert.equal(H.topology(state,w,h).components,m.topology.components);}}assert.deepEqual(state,result.labels);
+let model={active:true,part:new Uint8Array(w*h).fill(8),names:['背景','服','髪','顔','左目','右目','口','飾り','髪型・毛束'],features:[{id:8,name:'髪型・毛束',x0:8,x1:38,y0:6,y1:32}]};const replay=R.buildReplay(base,palette,w,h,journal,model);assert.deepEqual(replay.final,result.labels);assert.equal(replay.events.filter(e=>e.kind==='trial'&&e.candidateId?.startsWith('hair-')).length,journal.length);state=new Int16Array(base.length).fill(-1);for(const e of replay.events)for(const [i,from,to]of e.pixels){assert.equal(state[i],from);state[i]=to;}assert.deepEqual(state,result.labels);assert(C.viewFor({part:8,kind:'trial',stage:'髪'},w,h,model).zoom>1);
+assert.deepEqual(H.refine(base,palette,w,h,m,0).labels,base);assert.deepEqual(H.refine(base,palette,w,h,{active:false},3).labels,base);
+const allLocked=H.model(base,palette,w,h,selection,raw,new Uint8Array(w*h).fill(1));assert.deepEqual(H.refine(base,palette,w,h,allLocked,3).labels,base);
+assert(!H.model(base,palette,w,h,new Uint8Array(w*h),raw,locked).active);
+assert.deepEqual(replay.events.filter(e=>e.kind==='trial'&&e.candidateId?.startsWith('hair-')).map(e=>e.candidateId),journal.map(d=>d.candidateId));
+assert.deepEqual(H.topology(new Int16Array([0,0,0,0,-1,0,0,0,0]),3,3),{components:1,holes:1});assert.deepEqual(H.topology(new Int16Array([0,-1,-1,0]),2,2),{components:2,holes:0});
+const points=[{x:.38,y:.4},{x:.62,y:.4},{x:.5,y:.6}],seed={x:.3,y:.25};const selected=H.select(raw,w,h,points,seed,[],locked);assert.equal(selected[18*w+24],0);assert([...H.select(raw,w,h,null,seed)].every(v=>!v));
+console.log('PASS: real contour and clump improvements, rejected proposals, topology and identity anchors, protected/non-hair regions, palette bounds, all hair trials replayed, exact rollback and final parity, disabled and unconfirmed selection, hair closeups.');console.log({tried:result.report.tried,outline:result.report.outlineAccepted,clumps:result.report.clusterAccepted,returned:result.report.returned});

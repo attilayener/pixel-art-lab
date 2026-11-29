@@ -1,0 +1,15 @@
+# Generated standalone application
+dist/
+
+# Local tooling, credentials and hosting identity
+node_modules/
+.env
+.env.*
+!.env.example
+.openai/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
