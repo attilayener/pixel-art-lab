@@ -4,7 +4,7 @@
 
 画像処理はブラウザー内で完結します。外部AI APIや学習モデルによる推論は使っていません。候補を生成し、色差・境界・接続・保護条件などのルールで評価する方式です。
 
-完成品の表示には「完成品にテレビ風の走査線」をオンにできます。濃さを調整でき、制作動画の最後の完成表示にも反映されます。点滅しない走査線の見た目を再現する表示フィルタで、原寸PNGの画素は変えません。
+完成品の表示には「完成品にテレビ風の走査線」に加え、機種別PAR（1:1 正方形／8:7 SFC横長／7:9 CPS縦長）、NTSC横滲み、発光膨張、視認性QAビュー（グレースケール明度差／単色シルエット）、検証背景（市松／暗／中間／明）、および診断ヒートマップ（孤立ドット候補／L字二重線候補／8×8タイル15色超）を切り替えられます。すべて表示・診断専用のプレビューであり、原寸PNGの画素は変えません。
 
 ## 境界表現の追加処理
 
@@ -89,6 +89,10 @@ node build.cjs
 | `replay-scene.js` | 元絵と作業中の画像を並べた映像の描画 |
 | `replay.js` / `recording-formats.js` | 再生操作と動画保存 |
 | `study-samples.js` | Canvasで描く検証用サンプル |
+| `qa-core.js` / `tv-filter.js` | 機種別PAR、NTSC横滲み・発光膨張、視認性QAビュー、診断ヒートマップ（表示専用） |
+| `hardware-core.js` / `hardware-ui.js` | ハードウェア色空間スナップ（R33）、色相シフト（R40）、8×8タイル色数上限（R34）、機種固有半透明確認（R41） |
+| `showcase-core.js` / `showcase-ui.js` | 動画パターン切替（解説フル版・ハード仕上げ連携・短尺ダイジェスト・レトロハード横断ショーケース）とプロセスHUD |
+| `layout-ui.js` | 元画像・基本設定・比較結果の並列レイアウトと詳細パネルのタブ集約 |
 | `build.cjs` | 単体HTMLの生成 |
 
 `replay-core.js` は初期の再生実装を残したファイルです。現在のビルドは `part-planner.js` を使用しています。
@@ -106,6 +110,11 @@ node dither-check.cjs
 node galgame-check.cjs
 node placement-check.cjs
 node genre-check.cjs
+node boundary-check.cjs
+node qa-check.cjs
+node hardware-check.cjs
+node showcase-check.cjs
+node knowledge-check.cjs
 ```
 
 色数上限、透明度、保護領域、線や隙間の維持条件、候補の採用・取り消し、履歴の整合、リプレイの最終画像との一致などを確認します。
@@ -116,7 +125,8 @@ node genre-check.cjs
 - `RELATION-NOTES.txt`：目・眼鏡・口の候補評価。
 - `HAIR-NOTES.txt`：髪の外形・毛束の候補評価。
 - `docs/knowledge/research-ja.txt`：日本のレトロゲームを中心とした調査メモ。
-- `docs/knowledge/knowledge.json`：出典と条件付きルールの整理。
+- `docs/knowledge/sfc-ps1-era-knowledge.md`：SFC〜PS1世代（7機種）のハードウェア制約・技法と追加ルール（R33〜R42）の補足資料。
+- `docs/knowledge/knowledge.json`：出典・ハードウェア仕様プロファイルと条件付きルールの整理。
 
 知識資料は設計の参考資料です。アプリが実行時に自動で読み込む推論用データベースではありません。
 

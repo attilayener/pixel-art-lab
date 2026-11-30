@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0",
-  "researched_on": "2026-11-29",
+  "schema_version": "2.0",
+  "researched_on": "2026-11-30",
   "language": "ja",
-  "scope": "日本のレトロゲームを中心に、後年の開発者回顧と2D表現の継承例を含む。",
+  "scope": "日本のレトロゲーム（特にSFC〜PS1期のコンシューマ・アーケード機）を中心に、ハードウェア技術仕様・開発者回顧・2D表現の継承例を含む。",
   "status": "research_and_proposed_rules_only",
   "app_modified": false,
   "model_trained": false,
@@ -12,9 +12,10 @@
   },
   "boundaries": [
     "出典は判断のヒント。ルールの有効性を実証した資料ではない。",
-    "機種の仕様値は本資料では厳密な仕様として確定しない。",
+    "hardware_profiles は一次技術資料・コミュニティ解析に基づく代表仕様値であり、厳密なレジスタ挙動やタイトル固有の例外は各機種の caveat と pending_sources に従う。",
     "ゲーム画像の収集・再配布や学習用コーパス化はしていない。",
-    "制作過程の動画と完成キャラの動作アニメーションを区別する。"
+    "制作過程の動画と完成キャラの動作アニメーションを区別する。",
+    "PC-98関連の記述は開発機材・技術仕様の範囲にとどめ、成年向けタイトルやセンシティブな内容を対象外とする。"
   ],
   "sources": [
     {
@@ -278,6 +279,188 @@
       ],
       "caveat": "主要人物のラフ・ドット制作の話を、作品の全画像を一人で描いたという意味に広げない。",
       "additional_pages": []
+    },
+    {
+      "id": "S14",
+      "title": "SNESdev Wiki: Sprites / Color math / VRAM (SnesLab)",
+      "url": "https://snes.nesdev.org/wiki/Sprites",
+      "people": [
+        "SNESdev Community"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_specification_community_reference",
+      "verification": "relevant_passages_read",
+      "scope": "スーパーファミコン（SNES）PPUのスプライト上限・Color Math・VRAM/CGRAM仕様",
+      "topics": [
+        "BGR555",
+        "4bpp",
+        "走査線スプライト上限",
+        "Color Math",
+        "PAR 8:7"
+      ],
+      "caveat": "ハードウェア仕様は表現手法を一意に決めない。タイトルごとにBGモードやパレット運用が異なる。",
+      "additional_pages": [
+        "https://snes.nesdev.org/wiki/Color_math",
+        "https://sneslab.net/wiki/VRAM"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Plutiedev: Mega Drive VDP Registers & Shadow/Highlight Mode",
+      "url": "https://plutiedev.com/vdp-registers",
+      "people": [
+        "Plutiedev"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_specification_community_reference",
+      "verification": "relevant_passages_read",
+      "scope": "メガドライブ（Genesis）VDPのパレット構造・RGB333・Shadow/Highlight仕様",
+      "topics": [
+        "RGB333",
+        "4パレット共有",
+        "Shadow/Highlight",
+        "H40/H32解像度"
+      ],
+      "caveat": "コンポジット出力の滲み方は本体リビジョンやテレビ側デコーダによって差がある。",
+      "additional_pages": [
+        "https://plutiedev.com/shadow-highlight"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Rodrigo Copetti: Console Architecture Series (Mega Drive / PC Engine / Sega Saturn / PlayStation)",
+      "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+      "people": [
+        "Rodrigo Copetti"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_architecture_analysis",
+      "verification": "relevant_passages_read",
+      "scope": "16bit〜32bit世代ゲーム機の描画アーキテクチャ横断解説",
+      "topics": [
+        "PC Engine 1層BG",
+        "Saturn VDP1/VDP2",
+        "PS1 1MB統合VRAM",
+        "スプライトからテクスチャポリゴンへの転換"
+      ],
+      "caveat": "総説資料であり、細かなレジスタ境界条件は各機種の一次リファレンスと併読する。",
+      "additional_pages": [
+        "https://www.copetti.org/writings/consoles/pc-engine/",
+        "https://www.copetti.org/writings/consoles/sega-saturn/",
+        "https://www.copetti.org/writings/consoles/playstation/"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Neo Geo Development Wiki: Sprites / Colors / Sprite Shrinking",
+      "url": "https://wiki.neogeodev.org/index.php?title=Sprites",
+      "people": [
+        "Neo Geo Dev Community"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_specification_community_reference",
+      "verification": "relevant_passages_read",
+      "scope": "NEOGEOのオール・スプライト構造、RGB555+Dark bit、縮小専用ハードウェア仕様",
+      "topics": [
+        "オール・スプライト",
+        "Fix層",
+        "最大3840色",
+        "縮小のみ対応"
+      ],
+      "caveat": "拡大不可・縮小のみの制約が大型ドット原画文化につながったが、作品ごとの縮小運用には幅がある。",
+      "additional_pages": [
+        "https://wiki.neogeodev.org/index.php?title=Colors",
+        "https://wiki.neogeodev.org/index.php?title=Sprite_shrinking"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Fabien Sanglard: Street Fighter II / CPS-1 Hardware Analysis",
+      "url": "https://fabiensanglard.net/sf2_sheets/",
+      "people": [
+        "Fabien Sanglard"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_architecture_analysis",
+      "verification": "relevant_passages_read",
+      "scope": "CPS-1の3層BG階層（8x8/16x16/32x32）、384x224縦長ピクセル、ROM直結タイル構造",
+      "topics": [
+        "CPS-1",
+        "PAR 7:9",
+        "3層BG",
+        "RGB444+輝度"
+      ],
+      "caveat": "CPS-2の同時発色数・スプライト上限には二次資料間で表記揺れがあり、厳密値はMAMEソース確認が必要。",
+      "additional_pages": [
+        "https://github.com/mamedev/mame/blob/master/src/mame/capcom/cps2.cpp"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Yabause Technical Documentation: Sega Saturn VDP2",
+      "url": "https://wiki.yabause.org/index.php5?title=VDP2",
+      "people": [
+        "Yabause Project"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_specification_community_reference",
+      "verification": "relevant_passages_read",
+      "scope": "セガサターンVDP2のNBG/RBGレイヤー構成・カラー演算とVDP1 Mesh透過の対比",
+      "topics": [
+        "VDP2",
+        "VDP1 Mesh",
+        "回転BG",
+        "αブレンド"
+      ],
+      "caveat": "エミュレータ開発ドキュメントに基づく仕様整理。実機固有のタイミング差は別途検証対象。",
+      "additional_pages": []
+    },
+    {
+      "id": "S20",
+      "title": "PSX-SPX (Nocash PlayStation Specifications): GPU",
+      "url": "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/",
+      "people": [
+        "Martin Korth (nocash)",
+        "PSX-SPX Contributors"
+      ],
+      "publication_date": null,
+      "evidence_type": "technical_specification_community_reference",
+      "verification": "relevant_passages_read",
+      "scope": "PS1 GPUの1MB統合VRAM、4bpp/8bpp CLUT、STPビットによる4種半透明、4x4ハードウェアディザ仕様",
+      "topics": [
+        "1MB統合VRAM",
+        "CLUT",
+        "STP 4種半透明",
+        "4x4ディザ"
+      ],
+      "caveat": "GPU仕様そのものであり、個別2Dタイトルでの演出割り当ては作品ごとに異なる。",
+      "additional_pages": []
+    },
+    {
+      "id": "S21",
+      "title": "Derek Yu: Pixel Art Tutorial / Cure: The Pixel Art Tutorial (Pixel Joint)",
+      "url": "https://pixeljoint.com/forum/forum_posts.asp?TID=11299",
+      "people": [
+        "Cure",
+        "Derek Yu"
+      ],
+      "publication_date": null,
+      "evidence_type": "practitioner_methodology_reference",
+      "verification": "relevant_passages_read",
+      "scope": "孤立ドット・二重線・ジャギー・バンディング・ピローシェーディング・色相シフト・色トレスの体系化",
+      "topics": [
+        "孤立ドット",
+        "二重線",
+        "ジャギー",
+        "バンディング",
+        "ピローシェーディング",
+        "色トレス",
+        "色相シフト"
+      ],
+      "caveat": "現代のドット絵理論による体系化であり、1990年代日本の全商業現場で同一用語・同一基準が使われたという意味ではない。",
+      "additional_pages": [
+        "https://www.derekyu.com/makegames/pixelgal.html"
+      ]
     }
   ],
   "pending_sources": [
@@ -303,6 +486,24 @@
       "title": "スクエニの創りかた：アートディレクター渋谷員子",
       "url": "https://www.youtube.com/watch?v=PnIeOkd1DaA",
       "status": "official_video_metadata_only_not_watched_or_transcript_verified",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "MAME cps1.cpp / cps2.cpp によるCPS-1・CPS-2パレットRAMおよびスプライト上限の厳密値照合",
+      "url": "https://github.com/mamedev/mame/blob/master/src/mame/capcom/cps2.cpp",
+      "status": "register_level_cross_check_pending",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "聖剣伝説2・3 / FFT / 餓狼MOWの厳密なスプライトピクセル寸法およびフレーム数表",
+      "url": null,
+      "status": "primary_measurement_not_collected",
+      "used_as_rule_evidence": false
+    },
+    {
+      "title": "PS1 2Dタイトル（サガフロンティア・ヴァルキリープロファイル等）における4種STP半透明モードの具体的使い分け事例",
+      "url": null,
+      "status": "title_specific_case_study_pending",
       "used_as_rule_evidence": false
     }
   ],
@@ -1166,6 +1367,296 @@
       "exceptions": "試験群の少なさや偏りを記録し、一般化を断定しない。",
       "counterexample": "自動スコアだけ改善したので成功と発表する。",
       "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R33",
+      "title": "機種別の色空間量子化（BGR555 / RGB333 / RGB444）を独立候補として比較する",
+      "priority": "P1",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S18",
+        "S20"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "対象機種プリセット",
+        "基準パレット"
+      ],
+      "applies_when": "特定ハード風の配色制約を検証・再現するとき",
+      "candidate_operations": [
+        "BGR555（各5bit）へスナップしたパレット案を生成",
+        "RGB333（各3bit）へスナップしたパレット案を生成",
+        "24-bit減色案と並べて実寸比較"
+      ],
+      "evaluation": [
+        "色空間スナップ後に隣接階調が潰れて同色化していないか",
+        "重要なアクセント色が失われていないか"
+      ],
+      "exceptions": "自由配色や現代液晶向け出力では色空間スナップを強制しない。",
+      "counterexample": "RGB333スナップで肌の2階調が同一色へ潰れたまま放置する。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R34",
+      "title": "8×8タイル単位のサブパレット上限（15色＋透過1色）を検証・比較する",
+      "priority": "P1",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "タイルサイズ（8x8等）",
+        "サブパレット数と1パレット色数上限",
+        "保護領域"
+      ],
+      "applies_when": "SFC/MD/PCE等のタイル制約を前提に背景やスプライトを評価するとき",
+      "candidate_operations": [
+        "8x8タイルごとの使用色数ヒートマップを表示",
+        "超過タイルのみ割り当てサブパレットへリマップする候補を生成",
+        "グローバル減色結果と並べて比較"
+      ],
+      "evaluation": [
+        "各タイルが指定サブパレット上限内に収まるか",
+        "タイル境界で不自然な色の段差が生じていないか"
+      ],
+      "exceptions": "8bppモードやフレームバッファ機種（PS1/Saturn直指定）や汎用小サイズモードでは必須にしない。",
+      "counterexample": "タイル制約を優先して顔の中央をまたぐ8x8境界で肌色が割れる。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R35",
+      "title": "機種別PAR（8:7 / 7:9 / 1:1）を表示専用プレビューで切り替えて確認する",
+      "priority": "P0",
+      "source_ids": [
+        "S12",
+        "S14",
+        "S18"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "原寸出力画像",
+        "表示PAR設定（1:1 / 8:7 / 7:9）"
+      ],
+      "applies_when": "SFCやアーケード等の非正方形ピクセル環境を想定して比率を確認するとき",
+      "candidate_operations": [
+        "原寸PNGの画素を変更せず表示倍率のみPAR補正して切替表示",
+        "1:1正方形表示とPAR補正表示を並置比較"
+      ],
+      "evaluation": [
+        "顔や正円・頭身が想定表示環境で意図した比率に見えるか"
+      ],
+      "exceptions": "現代の正方形ピクセル前提の作品では1:1表示を基準にする。",
+      "counterexample": "PAR補正後の引き伸ばし画像を原寸PNGとして保存してドットを壊す。",
+      "fallback": "必要な入力が未確認なら適用せず、1:1正方形表示の基準を保持する。"
+    },
+    {
+      "id": "R36",
+      "title": "NTSCコンポジット横滲みとCRT発光膨張を原寸PNGと分離して検証する",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S12",
+        "S15"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "完成候補画像",
+        "表示フィルタ種別（走査線 / 横滲み / 発光膨張）"
+      ],
+      "applies_when": "ディザの混色や高輝度孤立ドットの見え方をブラウン管前提で確認するとき",
+      "candidate_operations": [
+        "YIQ/YUV帯域制限による簡易横滲みプレビューを重ねる",
+        "高輝度画素の簡易発光膨張をON/OFF切替して確認する",
+        "原寸PNGへの焼き込みは行わない"
+      ],
+      "evaluation": [
+        "市松・縦縞ディザが意図した中間色・半透明に見えるか",
+        "液晶ドットバイドット表示でも破綻が許容範囲か"
+      ],
+      "exceptions": "携帯機液晶（GB/GBA等）や現代のシャープな液晶向け作品にはCRT滲みを前提としない。",
+      "counterexample": "単一の走査線オーバーレイだけで当時のブラウン管表示を完全再現できたとみなす。",
+      "fallback": "必要な入力が未確認なら適用せず、フィルタ無しの原寸表示を基準として保持する。"
+    },
+    {
+      "id": "R37",
+      "title": "グレースケール明度分離と単色シルエットで視認性を検査する",
+      "priority": "P0",
+      "source_ids": [
+        "S01",
+        "S04",
+        "S12"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "出力候補画像",
+        "合成背景（または明・中・暗の検証背景）"
+      ],
+      "applies_when": "キャラクターや小物の可読性・背景からの分離を確認するとき",
+      "candidate_operations": [
+        "表示専用オーバーレイでグレースケール化（明度差検査）",
+        "不透明領域の単色シルエット表示（ポーズ・外形検査）",
+        "明・中・暗3背景での同時プレビュー"
+      ],
+      "evaluation": [
+        "色相を落としてもキャラと背景が瞬時に分離できるか",
+        "単色シルエットだけで姿勢や主要特徴が読めるか"
+      ],
+      "exceptions": "環境になじませる迷彩・遠景背景では高い明度差を要求しない。",
+      "counterexample": "色相は違うが明度が背景と同一で、縮小・遠目で見失う。",
+      "fallback": "必要な入力が未確認なら適用せず、基準画像と変更しない候補を保持する。"
+    },
+    {
+      "id": "R38",
+      "title": "孤立ドット・L字二重線・ジャギーを自動改変せず確認候補（警告）として提示する",
+      "priority": "P1",
+      "source_ids": [
+        "S21"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "出力候補画像",
+        "保護領域・重要点指定"
+      ],
+      "applies_when": "輪郭や色面の仕上げ品質を診断するとき",
+      "candidate_operations": [
+        "連結成分サイズ1かつ周囲明度差が大きい画素を孤立ドット候補としてヒートマップ表示",
+        "1px輪郭上の2x2 L字3画素（除去しても8連結維持）を二重線候補としてハイライト",
+        "輪郭ランレングス列の単調性破綻をジャギー候補としてハイライト"
+      ],
+      "evaluation": [
+        "ノイズと意図的表現（瞳の光・金具の反射・頬の点）を人が区別できるか",
+        "修正候補を採用した場合に実寸での可読性が上がるか"
+      ],
+      "exceptions": "瞳のハイライト、口角、意図的な質感テクスチャ、保護領域は自動削除対象にしない。",
+      "counterexample": "孤立ドット検出でキャラクターの瞳の光や頬のハイライトを一括消去する。",
+      "fallback": "必要な入力が未確認なら適用せず、警告表示のみにとどめ画素を変更しない。"
+    },
+    {
+      "id": "R39",
+      "title": "バンディングとピローシェーディングを光源指定と照合して警告する",
+      "priority": "P1",
+      "source_ids": [
+        "S04",
+        "S21"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "出力候補画像",
+        "利用者が指定した主光源方向（任意）"
+      ],
+      "applies_when": "立体感・陰影の破綻を診断するとき",
+      "candidate_operations": [
+        "隣接する2本以上の色境界が同一グリッド座標で平行同期する領域をバンディング候補として可視化",
+        "シルエット外周からの距離変換と輝度の相関が光源方向内積より異常に高い領域をピローシェーディング候補として可視化"
+      ],
+      "evaluation": [
+        "平面的な帯状化や光源無視の膨らみが軽減されるか"
+      ],
+      "exceptions": "正面ライト演出、発光体、幾何学模様・縞模様の衣装では警告を誤検知として無視できる。",
+      "counterexample": "光源が未指定なのに自動で別方向から影を塗り直して元の意図を壊す。",
+      "fallback": "光源方向が未指定なら断定せず、距離相関の参考表示のみにとどめる。"
+    },
+    {
+      "id": "R40",
+      "title": "色相シフト（Hue Shifting）を適用したパレット案を通常減色案と並べて比較する",
+      "priority": "P1",
+      "source_ids": [
+        "S14",
+        "S21"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "抽出パレット",
+        "シフト強度・方向設定（明部暖色/暗部寒色など）",
+        "対象色空間"
+      ],
+      "applies_when": "15〜32色程度の少色数で陰影の濁りを抑えたいとき",
+      "candidate_operations": [
+        "Oklch/CIELAB空間で明度ランプの明部を暖色・暗部を寒色へ微小回転させた比較パレット案を生成",
+        "必要に応じてBGR555/RGB333へスナップ",
+        "通常減色パレットと同一画素配置で並置比較"
+      ],
+      "evaluation": [
+        "影が黒ずまず立体感と鮮やかさが向上したか",
+        "元絵のキャラクター固有色・世界観（寒色世界やモノクロ等）を壊していないか"
+      ],
+      "exceptions": "無彩色表現、厳密なブランドカラー、元絵が既に強い色相設計を持つ場合は適用しない。",
+      "counterexample": "白い服や金属に過剰な黄・青シフトをかけて別素材に見せてしまう。",
+      "fallback": "必要な入力が未確認なら適用せず、通常減色の基準パレットを保持する。"
+    },
+    {
+      "id": "R41",
+      "title": "機種固有の半透明方式（Color Math / Shadow-Highlight / Mesh / PS1 4種STP）を背景合成で確認する",
+      "priority": "P2",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S19",
+        "S20"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "前景画像",
+        "半透明対象領域または透過マスク",
+        "検証用背景",
+        "合成モード"
+      ],
+      "applies_when": "影・水面・魔法・残像などの半透明表現を機種特性に合わせて比較するとき",
+      "candidate_operations": [
+        "SFC Color Math 50%合成プレビュー",
+        "MD Shadow/Highlight（輝度半減・増光）プレビュー",
+        "Saturn VDP1 Mesh（市松1px透過）プレビュー",
+        "PS1 STP 4種（0.5B+0.5F / B+F / B-F / B+0.25F）プレビュー"
+      ],
+      "evaluation": [
+        "背景の上でエフェクトや影が視認性を損なわず馴染むか",
+        "Mesh透過時にCRTプレビューと液晶表示の差が許容できるか"
+      ],
+      "exceptions": "不透明スプライト単体の検証では半透明合成モードを適用しない。",
+      "counterexample": "透過PNGに黒背景前提の加算光を焼き込んで別背景で破綻させる。",
+      "fallback": "必要な入力が未確認なら適用せず、通常の不透明合成を保持する。"
+    },
+    {
+      "id": "R42",
+      "title": "8×8 / 16×16タイルの反転込み重複率を可視化し、背景タイルの再利用性を評価する",
+      "priority": "P2",
+      "source_ids": [
+        "S06",
+        "S07",
+        "S14",
+        "S16"
+      ],
+      "epistemic_status": "engineering_proposal_informed_by_sources",
+      "efficacy": "unvalidated",
+      "required_inputs": [
+        "出力画像",
+        "タイルサイズ（8x8または16x16）"
+      ],
+      "applies_when": "背景マップチップやタイルセットのメモリ効率・反復構造を確認するとき",
+      "candidate_operations": [
+        "各タイルの元・左右反転・上下反転・180度回転の正規化ハッシュを算出",
+        "ユニークタイル数・重複率・タイル境界の連続性スコアを表示"
+      ],
+      "evaluation": [
+        "意図しない1ドット差による重複タイル増加（VRAM浪費）が把握できるか",
+        "左右非対称の光源・文字・装飾を無条件反転していないか"
+      ],
+      "exceptions": "1枚絵のキャラクター・人物画ではタイル重複率を品質指標にしない。",
+      "counterexample": "タイル削減のために左右非対称の光源や文字まで強制反転して破綻させる。",
+      "fallback": "必要な入力が未確認なら適用せず、計測結果の表示のみにとどめる。"
     }
   ],
   "local_code_review": {
@@ -1285,5 +1776,183 @@
     "事実・解釈・提案・検証済み結果を区別する。",
     "用途と例外と反例がないルールを万能化しない。",
     "出典を増やすだけでなく実際の候補比較の失敗例を残す。"
+  ],
+  "hardware_profiles": [
+    {
+      "id": "sfc_snes",
+      "name": "Super Famicom (SNES)",
+      "era": "1990-",
+      "source_ids": [
+        "S14"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "256x224 (標準240p)",
+        "512x224 / 512x448i (高解像度)"
+      ],
+      "par_on_4_3_crt": "内部8:7 → CRT上で横長 (約8:7 / 1.143倍)",
+      "color_space": "15-bit BGR555 (32,768色)",
+      "palette_structure": "CGRAM 512B (256色)。標準4bpp (15色+透過1色) × BG 8パレット + OBJ 8パレット (Modeにより2bpp/8bpp)",
+      "vram": "64 KB (BGタイル・マップ・スプライト共用)",
+      "sprite_limits": "画面全体128個 / 1走査線32個 (8x8スライバー34個 = 256px/line)",
+      "bg_layers": "最大4層 (Mode 0-7)、8x8 / 16x16タイル、Mode 7は回転拡大縮小1層",
+      "transparency_and_blending": "Color Math (Main/Sub画面の加算・減算・50%半透明)。Main透過対象はOBJパレット4-7のみ。",
+      "pixel_art_implications": [
+        "横長PARを見越してわずかに縦長に描く事前補正が採られた作品がある（全作品共通ではない）。",
+        "透過・影・エフェクト用スプライトをOBJパレット4-7へ集約する設計ルール。",
+        "1走査線256px超過によるスプライト欠けを避けるため、巨大ボスをBGレイヤーで描画する手法。"
+      ],
+      "caveat": "BGモード選択により色数・レイヤー構成が大きく変化するため、4bpp単一条件で全作品を代表させない。"
+    },
+    {
+      "id": "mega_drive",
+      "name": "Mega Drive (Genesis)",
+      "era": "1988-",
+      "source_ids": [
+        "S15",
+        "S16"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "320x224 (H40標準)",
+        "256x224 (H32)"
+      ],
+      "par_on_4_3_crt": "H40: ほぼ正方形 / H32: 横長 (8:7系)",
+      "color_space": "9-bit RGB333 (512色)",
+      "palette_structure": "4パレット × 16色 (4bpp固定、各0番透過、同時実質61色)。BGとスプライト全体で4パレットを共有。",
+      "vram": "64 KB (VDP専用)",
+      "sprite_limits": "H40: 80個 / 1走査線20個 (320px/line) | H32: 64個 / 1走査線16個 (256px/line)",
+      "bg_layers": "2層 (Plane A / B) + Window、8x8タイル固定",
+      "transparency_and_blending": "本格αブレンドなし。Shadow/Highlight Mode (輝度半減・増光)＋コンポジット滲み前提の縦縞・市松ディザ。",
+      "pixel_art_implications": [
+        "4パレット共有制約により、キャラ・敵・背景間で共通色（肌・白・赤など）を使い回すパレット設計が必須。",
+        "RGB333の8段階階調を補う高コントラスト配色と、NTSCコンポジット横滲み前提のディザ混色。"
+      ],
+      "caveat": "RGB接続とコンポジット接続でディザの融合度合いが大きく異なる。"
+    },
+    {
+      "id": "pc_engine",
+      "name": "PC Engine (TurboGrafx-16)",
+      "era": "1987-",
+      "source_ids": [
+        "S16"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "256x224 (標準)",
+        "320/336/512x224 (ドットクロック可変)"
+      ],
+      "par_on_4_3_crt": "ドットクロック可変 (256幅は横長)",
+      "color_space": "9-bit GRB333 (512色)",
+      "palette_structure": "最大481色 (BG 16パレット + OBJ 16パレット、各15色+透過1色)",
+      "vram": "64 KB",
+      "sprite_limits": "64個 / 1走査線16個 (16px幅セル換算)、サイズ16x16〜32x64",
+      "bg_layers": "1層のみ (8x8タイル)。多重スクロールはラスタ割り込みまたは大型スプライト併用。",
+      "transparency_and_blending": "ハードウェア半透明なし (パレット操作・ディザ・フリッカーで擬似表現)。",
+      "pixel_art_implications": [
+        "32パレットの潤沢さによりオブジェクト別パレット設計が容易。",
+        "BG 1層制約のため、遠景と近景が縦に重ならない水平帯状の背景レイアウトとラスタスクロールが多用された。"
+      ],
+      "caveat": "スーパーグラフィックス等の拡張機は2層BGを持つため標準機と区別する。"
+    },
+    {
+      "id": "neo_geo",
+      "name": "Neo Geo (MVS / AES)",
+      "era": "1990-",
+      "source_ids": [
+        "S17"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "320x224 (有効表示304x224)"
+      ],
+      "par_on_4_3_crt": "ほぼ正方形寄り (アーケード4:3調整)",
+      "color_space": "16-bit RGB555 + Dark bit (65,536色)",
+      "palette_structure": "最大3,840色 (256パレット × 15色 × 2バンク)。Fix層は先頭16パレット固定。",
+      "vram": "タイル実体はROM直結 (VRAMはマップ/SCB管理)",
+      "sprite_limits": "381個 / 1走査線96個 (16px幅×最大512px高の縦長ストリップ)",
+      "bg_layers": "専用BG層なし (背景も全てスプライト描画) + 最前面Fix層 (8x8タイル)",
+      "transparency_and_blending": "ハードウェア半透明なし (30Hz点滅・市松メッシュ)。縮小のみ対応 (拡大不可)。",
+      "pixel_art_implications": [
+        "縮小のみ対応のため、ズーム演出のある作品では最大拡大時の巨大ドット原画を描き込む設計が発達。",
+        "1走査線96スプライトと豊富なパレットにより、大型キャラと多層背景の両立が可能。"
+      ],
+      "caveat": "1スプライト自体は15色+透過の4bpp制約であり、画面全体の多色さは多パレット併用による。"
+    },
+    {
+      "id": "cps1_cps2",
+      "name": "Capcom CPS-1 / CPS-2",
+      "era": "1988-1993-",
+      "source_ids": [
+        "S18"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "384x224 (横画面)"
+      ],
+      "par_on_4_3_crt": "12:7グリッドを4:3 CRTへ圧縮 → 縦長ピクセル (PAR約7:9)",
+      "color_space": "12-bit RGB444 + 4-bit輝度 (計16-bit)",
+      "palette_structure": "4bpp (15色+透過1色) × 多数パレット (同時発色数は資料により2,048〜4,096色の幅あり)",
+      "vram": "タイル実体はROM直結",
+      "sprite_limits": "CPS-1: 256個 / CPS-2: 約900個規模 (16x16ブロック連結)",
+      "bg_layers": "3層固定階層 (Scroll 1: 8x8 / Scroll 2: 16x16 / Scroll 3: 32x32)",
+      "transparency_and_blending": "ハードウェア拡縮・回転なし。半透明はメッシュ・点滅・輝度制御で対応。",
+      "pixel_art_implications": [
+        "PAR約7:9の縦長ピクセルにより、実機CRTでは1:1表示よりスリムで高密度な輪郭に見える。",
+        "ハードウェア拡縮がないため、回転・ズームを含む演出を大容量ROMの手描きフレームで表現。"
+      ],
+      "caveat": "CPS-2の同時発色数・スプライト上限の厳密値は pending_sources の通りMAMEソース直接確認が未完了。"
+    },
+    {
+      "id": "sega_saturn",
+      "name": "Sega Saturn",
+      "era": "1994-",
+      "source_ids": [
+        "S16",
+        "S19"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "320x224 / 352x224 (標準240p)",
+        "最大704x480i"
+      ],
+      "par_on_4_3_crt": "ドットクロック可変 (320/352はほぼ正方形〜微縦長)",
+      "color_space": "15-bit RGB555 (VDP1) / 最大24-bit RGB888 (VDP2 CRAM)",
+      "palette_structure": "CRAM 4 KB。4bpp/8bppインデックス + 15/24-bitダイレクト",
+      "vram": "VDP1: 512 KB + FB 2x256 KB / VDP2: 512 KB + CRAM 4 KB",
+      "sprite_limits": "VDP1コマンドリスト駆動 (走査線スプライト上限なし、フィルレート制限)",
+      "bg_layers": "VDP2: NBG 4層 + RBG (回転拡大縮小) 2層",
+      "transparency_and_blending": "VDP2は高精度αブレンド可。VDP1はクワッド自己重複による半透明破綻を避けるため Mesh (市松透過) を多用。",
+      "pixel_art_implications": [
+        "VDP2の圧倒的な2D多層・回転BGと、VDP1クワッドスプライトの役割分担。",
+        "VDP1のMesh透過はドットバイドット液晶では網目に見えるが、CRT滲みと組み合わせる前提で多用された。"
+      ],
+      "caveat": "VDP1とVDP2の合成順・プライオリティ設計はタイトルごとに大きく異なる。"
+    },
+    {
+      "id": "ps1",
+      "name": "PlayStation 1 (PS1)",
+      "era": "1994-",
+      "source_ids": [
+        "S16",
+        "S20"
+      ],
+      "epistemic_status": "hardware_specification_from_technical_docs",
+      "resolutions_ntsc": [
+        "256/320/368/512/640 × 224-240p / 480i"
+      ],
+      "par_on_4_3_crt": "ドットクロック可変 (256は横長、320はほぼ正方形)",
+      "color_space": "15-bit RGB555 + 1-bit STP (32,768色)",
+      "palette_structure": "VRAM内任意配置CLUT (4bpp 16色 / 8bpp 256色 / 15-bit直指定)",
+      "vram": "1 MB 統合VRAM (1024x512x16-bit、FB・テクスチャ・CLUT共用)",
+      "sprite_limits": "専用スプライト制限なし (全てテクスチャ付き矩形/ポリゴンとして描画、フィルレート制限)",
+      "bg_layers": "専用BGハードウェアなし (全てテクスチャ付きポリゴン/スプライトで構築)",
+      "transparency_and_blending": "STPビットによる4種半透明 (0.5B+0.5F, B+F, B-F, B+0.25F) + 4x4ハードウェアディザ。",
+      "pixel_art_implications": [
+        "FBを除いた約700 KBのVRAMに背景・キャラ・CLUTを収めるため、256x256テクスチャページ単位での4bpp/8bpp使い分けが必須。",
+        "3Dポリゴンマップ＋2Dビルボードスプライト、頂点カラー照明、加算半透明など2D×3Dハイブリッド表現が確立。"
+      ],
+      "caveat": "4種半透明モードの個別タイトルでの具体的使い分けは pending_sources に記録済み。"
+    }
   ]
 }
