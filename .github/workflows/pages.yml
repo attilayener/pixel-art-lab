@@ -43,6 +43,7 @@ jobs:
           node galgame-check.cjs
           node placement-check.cjs
           node genre-check.cjs
+          node boundary-check.cjs
 
       - name: Build standalone app
         run: node build.cjs

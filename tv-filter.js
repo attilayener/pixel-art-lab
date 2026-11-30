@@ -9,6 +9,7 @@ function tvUpdate(){
  document.getElementById('tvStrengthValue').textContent=amount+'%';
  const cards=[...document.querySelectorAll('#cards .card')].filter(card=>!card.hidden),last=cards.at(-1);
  for(const card of document.querySelectorAll('#cards .card')){const stage=card.querySelector('.stage');stage.classList.toggle('tv-screen',enabled&&card===last);stage.style.setProperty('--tv-opacity',amount/100);}
+ const finish=document.getElementById('boundaryAfter')?.parentElement;if(finish){finish.classList.toggle('tv-screen',enabled&&!!boundaryResult);finish.style.setProperty('--tv-opacity',amount/100);}
  if(typeof replaySceneFrame==='function')replaySceneFrame();
 }
 document.getElementById('tvFilter').onchange=tvUpdate;
