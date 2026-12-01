@@ -1,0 +1,21 @@
+// Çeviri sözlüğünün kapsamını ve placeholder bütünlüğünü doğrular.
+const fs = require('fs'), path = require('path'), dir = __dirname;
+global.window = { PIXEL_I18N_DICT: {} };
+for (let i = 1; i <= 6; i++) require(path.join(dir, `i18n-dict-${i}.js`));
+require(path.join(dir, 'i18n-dict-fix.js'));
+require(path.join(dir, 'i18n-extra.js'));
+const dict = global.window.PIXEL_I18N_DICT || {};
+const source = JSON.parse(fs.readFileSync(path.join(dir, 'i18n-strings.json'), 'utf8'));
+const missing = source.filter(s => !Object.prototype.hasOwnProperty.call(dict, s));
+const untranslated = Object.entries(dict).filter(([k, v]) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(v));
+const ph = s => String((s.match(/\$\{[^}]*\}/g) || []).length);
+const broken = Object.entries(dict).filter(([k, v]) => ph(k) !== ph(v));
+console.log('source strings:', source.length);
+console.log('dictionary entries:', Object.keys(dict).length);
+console.log('missing:', missing.length);
+console.log('untranslated values:', untranslated.length);
+console.log('placeholder mismatches:', broken.length);
+if (missing.length) console.log('missing sample:', missing.slice(0, 15));
+if (untranslated.length) console.log('untranslated sample:', untranslated.slice(0, 10));
+if (broken.length) console.log('broken sample:', broken.slice(0, 10).map(([k, v]) => [k.slice(0, 70), ph(k), ph(v)]));
+process.exitCode = missing.length || untranslated.length || broken.length ? 1 : 0;

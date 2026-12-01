@@ -44,6 +44,11 @@ jobs:
           node placement-check.cjs
           node genre-check.cjs
           node boundary-check.cjs
+          node qa-check.cjs
+          node hardware-check.cjs
+          node showcase-check.cjs
+          node knowledge-check.cjs
+          node verify-i18n.cjs
 
       - name: Build standalone app
         run: node build.cjs

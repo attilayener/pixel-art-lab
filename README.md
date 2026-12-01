@@ -1,5 +1,7 @@
 # ドット絵比較ラボ
 
+> Türkçe arayüz: [README_TR.md](README_TR.md) — `node build.cjs` ile üretilen uygulamada sağ üstten `Türkçe / 日本語` geçişi yapılabilir. Kaynak algoritmalar değiştirilmemiştir.
+
 画像の縮小・減色、従来の局所整理、画像全体の境界と色面を参照する汎用整理を比較するブラウザーアプリです。実際に比較した候補の採用・取り消しを制作リプレイで再生し、PNGとMP4／WebMを保存できます。
 
 画像処理はブラウザー内で完結します。外部AI APIや学習モデルによる推論は使っていません。候補を生成し、色差・境界・接続・保護条件などのルールで評価する方式です。
