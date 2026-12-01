@@ -1,5 +1,7 @@
 # Piksel Sanatı Karşılaştırma Laboratuvarı — Türkçe sürüm
 
+Bu sürümün deposu: https://github.com/attilayener/pixel-art-lab  
+Canlı demo: https://attilayener.github.io/pixel-art-lab/  
 Orijinal proje: https://github.com/ishiki-emo/pixel-art-lab (Japonca arayüz).
 
 Bu klasör, kaynak kodun **orijinalini değiştirmeden** çalışma zamanında Türkçe çeviri uygulayan bir sürümdür. Böylece orijinal testler ve algoritmalar birebir korunur.
